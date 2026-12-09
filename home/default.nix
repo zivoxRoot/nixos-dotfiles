@@ -37,6 +37,15 @@
     ./programs/zen.nix
   ];
 
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice"; # or Bibata-Modern-Classic, etc.
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   home.username = vars.username;
   home.homeDirectory = "/home/${vars.username}";
 
