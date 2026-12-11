@@ -105,6 +105,7 @@
     # Utils
     zip
     unzip
+    socat
 
     # Fonts
     noto-fonts-color-emoji
