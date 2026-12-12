@@ -92,6 +92,8 @@ in
         "Downloads"
         "Desktop"
         "Pictures"
+        "Music"
+        "Videos"
         {
           directory = ".gnupg";
           mode = "0700";
