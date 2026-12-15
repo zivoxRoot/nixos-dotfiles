@@ -39,6 +39,7 @@
     zathura
     blender
     vesktop
+    zoom-us
 
     # CLI tools
     ffmpeg
@@ -95,6 +96,9 @@
     valgrind
     libbsd
     norminette
+    cunit
+    mypy
+    python3Packages.flake8
 
     # Base commands
     tree
