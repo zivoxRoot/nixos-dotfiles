@@ -32,51 +32,55 @@
 
     initContent = lib.mkMerge [
       (lib.mkOrder 550 ''
-        							fpath+=("${pkgs.pure-prompt}/share/zsh/site-functions")
-        							 fpath+=("${pkgs.zsh-completions}/share/zsh/site-functions")
+        		  fpath+=("${pkgs.pure-prompt}/share/zsh/site-functions")
+        		  fpath+=("${pkgs.zsh-completions}/share/zsh/site-functions")
         			'')
       ''
-        					  # Zsh keybindings
-        					  bindkey '^[f' autosuggest-accept
-        					  bindkey '^N' history-search-forward
-        					  bindkey '^P' history-search-backward
-        					  # bindkey '^[l' forward-word
-        					  # bindkey '^[h' backward-word
+        			  # Zsh keybindings
+        			  bindkey -e
 
-        					  # Zsh options
-        					  setopt autocd
-        					  setopt correct
+        			  autoload -Uz edit-command-line
+        			  zle -N edit-command-line
+        			  bindkey '^X^E' edit-command-line
 
-        					  # History
-        					  setopt appendhistory
-        					  setopt sharehistory
-        					  setopt hist_ignore_space
-        					  setopt hist_ignore_all_dups
-        					  setopt hist_save_no_dups
-        					  setopt hist_ignore_dups
-        					  setopt hist_find_no_dups
+        			  bindkey '^[f' autosuggest-accept
+        			  bindkey '^N' history-search-forward
+        			  bindkey '^P' history-search-backward
 
-        					  # Function to create a directory and cd into it
-        					  mkcd() {
-        						mkdir -p -- "$1" && cd "$1"
-        					  }
+        			  # Zsh options
+        			  setopt autocd
+        			  setopt correct
 
-        					  # Completion styling
-        					  zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+        			  # History
+        			  setopt appendhistory
+        			  setopt sharehistory
+        			  setopt hist_ignore_space
+        			  setopt hist_ignore_all_dups
+        			  setopt hist_save_no_dups
+        			  setopt hist_ignore_dups
+        			  setopt hist_find_no_dups
 
-        					  # FZF
-        					  source <(${pkgs.fzf}/bin/fzf --zsh)
+        			  # Function to create a directory and cd into it
+        			  mkcd() {
+        				mkdir -p -- "$1" && cd "$1"
+        			  }
 
-        					  # Zoxide
-        					  eval "$(${pkgs.zoxide}/bin/zoxide init --cmd cd zsh)"
+        			  # Completion styling
+        			  zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-        					  # Zsh autosuggestions
-        					  # source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-        					  # Zsh syntax highlighting
-        					  # source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+        			  # FZF
+        			  source <(${pkgs.fzf}/bin/fzf --zsh)
 
-        					  autoload -U promptinit; promptinit
-        					  prompt pure
+        			  # Zoxide
+        			  eval "$(${pkgs.zoxide}/bin/zoxide init --cmd cd zsh)"
+
+        			  # Zsh autosuggestions
+        			  # source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+        			  # Zsh syntax highlighting
+        			  # source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+        			  autoload -U promptinit; promptinit
+        			  prompt pure
         			''
     ];
   };
