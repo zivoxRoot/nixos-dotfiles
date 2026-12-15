@@ -5,7 +5,7 @@
     enable = true;
 
     vaults.notes = {
-      target = "Documents/sync/vault";
+      target = "Documents/vault";
     };
 
     defaultSettings = {
