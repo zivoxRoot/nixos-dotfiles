@@ -3,5 +3,6 @@
 {
   imports = [
     ./wiz
+    ./stt
   ];
 }

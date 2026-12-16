@@ -40,6 +40,10 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("quickshell ipc call edit-mode toggle
 hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("quickshell ipc call notifications toggleDnd"))
 --------- END QUICKSHELL IPC -----------
 
+-- STT
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("stt-toggle fr"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("stt-toggle en"))
+
 -- Notifications
 -- hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl history-pop"))  -- Pop latest notification
 -- hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("dunstctl set-paused toggle")) -- Toggle do not disturb
