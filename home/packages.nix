@@ -99,6 +99,7 @@
     cunit
     mypy
     python3Packages.flake8
+    shellcheck
 
     # Base commands
     tree
