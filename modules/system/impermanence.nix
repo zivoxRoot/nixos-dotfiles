@@ -116,6 +116,7 @@ in
       ];
       files = [
         ".bash_history"
+        ".zsh_history"
         ".ssh/known_hosts"
       ];
     };
