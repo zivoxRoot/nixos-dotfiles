@@ -98,6 +98,10 @@
                       name = "Dev cursus";
                       url = "localhost:3001";
                     }
+                    {
+                      name = "Moodle recette";
+                      url = "https://recette.moodle.almilia.com";
+                    }
                   ];
                 }
                 {
