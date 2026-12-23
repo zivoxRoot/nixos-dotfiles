@@ -8,6 +8,16 @@
   networking.networkmanager.enable = true;
 
   virtualisation.docker.enable = true;
+  virtualisation.libvirtd.enable = true;
+  programs.virt-manager.enable = true;
+  users.users.${vars.username}.extraGroups = [ "libvirtd" ];
+
+  networking.hosts."192.168.122.10" = [
+    "idm.lab.test"
+    "idm"
+  ];
+
+  environment.sessionVariables.LIBVIRT_DEFAULT_URI = "qemu:///system";
 
   # Wireguard
   networking.wg-quick.interfaces.wg0 = {
