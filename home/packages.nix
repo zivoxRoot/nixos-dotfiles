@@ -100,6 +100,8 @@
     mypy
     python3Packages.flake8
     shellcheck
+    kubectl
+    kind
 
     # Base commands
     tree
